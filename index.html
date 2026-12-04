@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>zkPassport: prove facts about your passport, privately</title>
+  <meta name="description" content="Prove facts about your passport, like being 18 or older, with zero-knowledge proofs made on your own phone." />
+  <link rel="icon" href="icon.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand"><img src="icon.png" alt="" /> zkPassport</div>
+      <h1>Prove facts about your passport. Reveal nothing else.</h1>
+      <p>Your phone reads your passport's chip and turns it into a zero-knowledge proof. Apps learn only the answer, like “18 or older”, and nothing about you.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="card" id="download">
+      <h2>Get the Android app</h2>
+      <p>For Android phones with NFC. A phone with 6 GB of memory or more is recommended; the first proof takes a while.</p>
+      <a class="btn" href="https://github.com/piconbello/zkpassport/releases/latest/download/zk-passport.apk">Download the app (APK, 101 MB)</a>
+      <div class="meta">Version 0.9.0 · SHA-256 <code>b6514922973379541d451cabb5dcc06750f6f3133922548e2126fa0d1d6e5732</code></div>
+      <h3>Installing</h3>
+      <ol>
+        <li>Tap <b>Download</b>, then open the downloaded file.</li>
+        <li>If Android asks, allow your browser to <b>install unknown apps</b>, then go back and tap <b>Install</b>.</li>
+        <li>Open zkPassport. Its own node starts and syncs in the background.</li>
+      </ol>
+      <p class="note">The app is not in Google Play. Install it only from this page. Updates are published here too.</p>
+    </section>
+
+    <section class="card">
+      <h2>How it works</h2>
+      <ol>
+        <li><b>Read</b> your passport: scan the code on the photo page with the camera, then hold the passport to the back of the phone.</li>
+        <li><b>Prove</b>: the phone checks your passport's signatures up to your country's certificate and makes a zero-knowledge proof.</li>
+        <li><b>Register</b> the proof once, tied to a key that is made on your phone and never leaves it.</li>
+        <li><b>Check</b>: prove things like “18 or older” whenever an app asks. Apps read the answer from the chain.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Prove on your computer instead</h2>
+      <p>Making the proof is heavy. A computer does it faster: open the proving page in Chrome or Edge on a computer on the same Wi-Fi as your phone, and scan its QR code with the app.</p>
+      <a class="btn secondary" href="prove/">Open the proving page</a>
+    </section>
+
+    <section class="card">
+      <h2>Your data</h2>
+      <ul>
+        <li>Your passport data is read and processed <b>only on your phone</b>, or on your own computer if you choose to prove there. It is never sent to us or to any server.</li>
+        <li>Between your phone and your computer it is encrypted, with a key that exists only in the QR code, and it stays on your local network.</li>
+        <li>On the blockchain there is only the proof's result, accounts derived from a hash of your passport, and the checks you make. Blockchain data cannot be deleted.</li>
+        <li>No accounts, no analytics, no ads.</li>
+      </ul>
+    </section>
+
+    <p class="note">This is a test release on the Mina devnet: proofs and registrations are for testing. zkPassport is not issued or endorsed by any government or passport authority.</p>
+  </main>
+  <footer><div class="wrap">zkPassport · <a href="https://github.com/piconbello/zkpassport/releases">All releases</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>zk-passport: prove in the browser</title>
+    <meta name="app-link" content="https://zkpassport.piconbello.com/R#" />
+    <script>
+      // GitHub Pages cannot send the COOP/COEP headers o1js needs; coi-sw.js adds
+      // them. Register it, then reload once so this page runs under it.
+      (function () {
+        if (window.crossOriginIsolated || !("serviceWorker" in navigator)) return;
+        var tries = Number(sessionStorage.getItem("coiReloads") || 0);
+        if (tries >= 2) return; // the page reports what is wrong instead of looping
+        navigator.serviceWorker.register("./coi-sw.js").then(function () {
+          return navigator.serviceWorker.ready;
+        }).then(function () {
+          sessionStorage.setItem("coiReloads", String(tries + 1));
+          location.reload();
+        });
+      })();
+    </script>
+    <style>#browserNote { border-left: 3px solid #D97706; padding: .2rem .8rem; color: #59636e; }</style>
+    <style>
+      body { font: 15px/1.45 system-ui, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; }
+      h1 { font-size: 1.4rem; margin-bottom: .25rem; }
+      .muted { color: #59636e; }
+      #qr { width: 300px; margin: 1rem 0; }
+      #status { font-weight: 600; margin: .75rem 0; }
+      progress { width: 100%; height: 10px; }
+      table { border-collapse: collapse; width: 100%; margin-top: 1rem; font-variant-numeric: tabular-nums; }
+      th, td { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid #e5e7eb; }
+      tfoot td { font-weight: 600; }
+      #log { background: #f6f8fa; padding: .75rem; height: 220px; overflow: auto; font: 12px/1.4 ui-monospace, monospace; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Prove a passport in this browser</h1>
+    <p class="muted">The phone reads the passport and sends this page the data it needs (encrypted, local network only). The proof is made here, then sent back to the phone, which registers it on chain. Threads: <span id="threads"></span> (add <code>?threads=N</code> to change).</p>
+    <p id="browserNote" hidden>Use <b>Chrome</b> or <b>Edge</b> on a computer on the same Wi-Fi as your phone. When the browser asks to <b>access devices on your local network</b>, allow it: that is how the page reaches your phone.</p>
+    <label class="muted" id="protocolLabel">App protocol
+      <select id="protocol">
+        <option value="zk-passport-o1js" selected>zk-passport-o1js:// (release APK)</option>
+        <option value="exp+zk-passport-o1js">exp+zk-passport-o1js:// (Expo dev build)</option>
+      </select>
+    </label>
+    <div id="qr">Initializing…</div>
+    <form id="directForm" class="muted">
+      If the phone shows “0 page(s) connected”, type the phone's address (shown under its button):
+      <input id="directAddr" placeholder="192.168.1.20:38959" size="30" />
+      <button type="submit">Connect</button>
+      <span id="connState"></span>
+    </form>
+    <div id="status"></div>
+    <progress id="bar" value="0" max="1"></progress>
+    <div id="timings"></div>
+    <h3>Log</h3>
+    <pre id="log"></pre>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

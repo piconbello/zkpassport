@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open in zkPassport</title>
+  <link rel="icon" href="../icon.png" />
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <!--
+    The proving page's QR code points here: https://zkpassport.piconbello.com/R#<request>.
+    With the app installed, Android opens these links in the app (App Links,
+    see .well-known/assetlinks.json) and this page is never shown. Without the
+    app, the phone's browser lands here. The request after "#" is never sent to
+    any server; this page passes it to the app on the phone itself.
+  -->
+  <header class="hero">
+    <div class="wrap">
+      <div class="brand"><img src="../icon.png" alt="" /> zkPassport</div>
+      <h1>Open this request in the app</h1>
+      <p>A computer asked to prove your passport. You need the zkPassport app for that.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="card" id="noRequest" hidden>
+      <h2>No request in this link</h2>
+      <p>Scan the QR code on the proving page again.</p>
+    </section>
+
+    <section class="card" id="android" hidden>
+      <h2>1. Install the app</h2>
+      <p>Skip this if you already have it.</p>
+      <a class="btn" href="https://github.com/piconbello/zkpassport/releases/latest/download/zk-passport.apk">Download the app (APK, 101 MB)</a>
+      <div class="meta">Version 0.9.0 · SHA-256 <code>b6514922973379541d451cabb5dcc06750f6f3133922548e2126fa0d1d6e5732</code></div>
+      <ol>
+        <li>Open the downloaded file. If Android asks, allow your browser to <b>install unknown apps</b>, then tap <b>Install</b>.</li>
+        <li>Come back to this page.</li>
+      </ol>
+      <h2>2. Open the request</h2>
+      <a class="btn" id="openApp" href="#">Open in zkPassport</a>
+      <p class="muted">Or scan the QR code on the computer again.</p>
+    </section>
+
+    <section class="card" id="other" hidden>
+      <h2>Use your Android phone</h2>
+      <p>The app runs on Android phones with NFC. Scan the QR code on the computer with your phone's camera.</p>
+      <a class="btn secondary" href="../">About zkPassport</a>
+    </section>
+  </main>
+  <script>
+    // The request: base36 after "#". It stays on this phone.
+    var request = (location.hash || "").slice(1);
+    var valid = /^[0-9A-Za-z]{20,}$/.test(request);
+    var android = /Android/i.test(navigator.userAgent);
+    if (!valid) document.getElementById("noRequest").hidden = false;
+    else if (android) {
+      document.getElementById("android").hidden = false;
+      // An intent link names the app's package, so the browser opens zkPassport
+      // directly, and comes back here if it is not installed.
+      var fallback = location.origin + location.pathname;
+      document.getElementById("openApp").href = "intent://R/" + request + "#Intent;scheme=zk-passport-o1js;package=com.piconbello.zkpassporto1js;S.browser_fallback_url=" + encodeURIComponent(fallback) + ";end";
+    } else document.getElementById("other").hidden = false;
+  </script>
+</body>
+</html>
