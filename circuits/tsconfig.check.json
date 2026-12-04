@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "include": [
+    "pipelines/registry/**/*.ts",
+    "unrolled_leaves/**/*.ts",
+    "unrolled_meta/**/*.ts",
+    "contracts/**/*.ts",
+    "device/**/*.ts",
+    "src/**/*.ts",
+    "tests/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}

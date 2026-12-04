@@ -1,0 +1,24 @@
+# downloaded trust material: fetch it yourself (see the README); ICAO terms restrict redistribution
+masterlist/
+dist/
+*.log
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+# on-device prover build outputs; prover/assets holds the masterlist
+mobile/prover-bin/
+mobile/nodejs-assets/nodejs-project/prover/
+circuits/dist/
+
+# pinned downloads
+.cache/
+
+# browser prover page build (contains the ICAO masterlist: do not publish)
+sdk/examples/browser/ProveInBrowser/dist/
+sdk/examples/browser/ProveInBrowser/*.zip
+
+# website and APK build outputs
+release/out/
+zkpassport-build-out/
+*.apk

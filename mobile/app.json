@@ -1,0 +1,107 @@
+{
+  "expo": {
+    "name": "ZkPassportO1JS",
+    "scheme": "zk-passport-o1js",
+    "slug": "zk-passport-o1js",
+    "version": "0.9.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/images/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#ffffff"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.piconbello.zkpassporto1js",
+      "infoPlist": {
+        "NSCameraUsageDescription": "This app uses the camera to scan MRZ."
+      },
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#ffffff"
+      },
+      "permissions": [
+        "android.permission.NFC",
+        "android.permission.CAMERA"
+      ],
+      "package": "com.piconbello.zkpassporto1js",
+      "runtimeVersion": "0.9.0",
+      "versionCode": 900
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static",
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "react-native-permissions",
+        {
+          "iosPermissions": [
+            "Camera"
+          ]
+        }
+      ],
+      [
+        "react-native-nfc-manager",
+        {
+          "nfcPermission": "This app uses NFC to scan passports.",
+          "selectIdentifiers": [
+            "A0000002471001",
+            "A0000002472001",
+            "D2760000850101",
+            "D2760000850100"
+          ],
+          "includeNdefEntitlement": false
+        }
+      ],
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "deploymentTarget": "15.0"
+          },
+          "android": {
+            "packagingOptions": {
+              "exclude": [
+                "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
+              ]
+            },
+            "useLegacyPackaging": true
+          }
+        }
+      ],
+      "./withCSCAMasterList",
+      "./withGradleOverrides",
+      "expo-localization",
+      "./plugins/withGradleHeap",
+      "./plugins/withEmrtdCli",
+      "./plugins/withNodeAssetsPattern",
+      "./plugins/withReleaseSigning",
+      "./plugins/withArm64Only"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "assetBundlePatterns": [
+      "assets/*"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "34f55a25-5377-443b-9aef-8c14666b50d7"
+      }
+    },
+    "updates": {
+      "url": "https://u.expo.dev/34f55a25-5377-443b-9aef-8c14666b50d7",
+      "enabled": false
+    }
+  }
+}

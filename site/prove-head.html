@@ -1,0 +1,17 @@
+    <meta name="app-link" content="{{ORIGIN}}/R#" />
+    <script>
+      // GitHub Pages cannot send the COOP/COEP headers o1js needs; coi-sw.js adds
+      // them. Register it, then reload once so this page runs under it.
+      (function () {
+        if (window.crossOriginIsolated || !("serviceWorker" in navigator)) return;
+        var tries = Number(sessionStorage.getItem("coiReloads") || 0);
+        if (tries >= 2) return; // the page reports what is wrong instead of looping
+        navigator.serviceWorker.register("./coi-sw.js").then(function () {
+          return navigator.serviceWorker.ready;
+        }).then(function () {
+          sessionStorage.setItem("coiReloads", String(tries + 1));
+          location.reload();
+        });
+      })();
+    </script>
+    <style>#browserNote { border-left: 3px solid #D97706; padding: .2rem .8rem; color: #59636e; }</style>

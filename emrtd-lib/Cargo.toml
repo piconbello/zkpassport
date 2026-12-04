@@ -1,0 +1,6 @@
+[workspace]
+members = ["core", "cli"]
+resolver = "2"
+
+[workspace.metadata]
+default-members = ["cli"] # This makes cli the default package

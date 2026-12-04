@@ -1,0 +1,9 @@
+{
+  "name": "@o1js/native-android-arm64",
+  "version": "3.1.0",
+  "description": "o1js native backend (kimchi_napi) for Android arm64, loaded from the app's native library directory",
+  "os": ["android"],
+  "cpu": ["arm64"],
+  "type": "commonjs",
+  "main": "index.js"
+}
